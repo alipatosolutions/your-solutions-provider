@@ -1,0 +1,35 @@
+---
+interface Props {
+  size?: number;
+  variant?: 'brand' | 'light' | 'dark';
+  class?: string;
+}
+
+const { size = 28, variant = 'brand', class: className = '' } = Astro.props;
+
+const colors =
+  variant === 'light'
+    ? { c1: 'rgba(255,255,255,0.55)', c2: 'rgba(255,255,255,0.8)', c3: '#FFFFFF' }
+    : variant === 'dark'
+      ? { c1: '#4D8096', c2: '#2B396B', c3: '#12141A' }
+      : { c1: '#4D8096', c2: '#3B5E82', c3: '#2F3B69' };
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 30 30"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  class={className}
+  aria-hidden="true"
+>
+  <!-- Exact 3x3 pixel-grid emblem from Your Solutions Provider official logo -->
+  <rect x="0" y="0" width="10" height="10" fill={colors.c1} />
+  <rect x="10" y="0" width="10" height="10" fill={colors.c2} />
+  <rect x="20" y="0" width="10" height="10" fill={colors.c3} />
+  <rect x="10" y="10" width="10" height="10" fill={colors.c1} />
+  <rect x="20" y="10" width="10" height="10" fill={colors.c2} />
+  <rect x="0" y="20" width="10" height="10" fill={colors.c1} />
+  <rect x="20" y="20" width="10" height="10" fill={colors.c1} />
+</svg>
